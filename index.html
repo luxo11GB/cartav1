@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Carta para ti ✨</title>
+    <!-- Fuentes elegantes y modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (íconos bonitos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fef7f0 0%, #ffe8dc 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Pétalos flotantes animados */
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 1.8rem;
+            opacity: 0.25;
+            animation: floatPetal linear infinite;
+            color: #f5a97f;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor carta principal - RESPONSIVE */
+        .carta {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 248, 0.97);
+            backdrop-filter: blur(0px);
+            border-radius: 48px 32px 56px 32px;
+            box-shadow: 0 35px 68px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(253, 216, 183, 0.6);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+            animation: aparecer 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: scale(0.96) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .cinta {
+            background: linear-gradient(135deg, #f7cfaa, #f5bc89);
+            padding: 0.9rem 1.2rem;
+            text-align: center;
+        }
+
+        .cinta p {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #4d2e1b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            word-spacing: 4px;
+        }
+
+        .contenido-carta {
+            padding: 1.8rem 1.8rem 1.8rem 1.8rem;
+        }
+
+        .titulo-impacto {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #b45f2b;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+            text-align: center;
+            letter-spacing: -0.3px;
+        }
+
+        .titulo-impacto span {
+            background: linear-gradient(120deg, #f0cd9f, #fbddb0);
+            background-repeat: no-repeat;
+            background-size: 100% 35%;
+            background-position: 0 85%;
+            padding: 0 0.2rem;
+        }
+
+        .mensaje {
+            font-size: 1rem;
+            color: #2e241f;
+            line-height: 1.7;
+            margin: 1.2rem 0;
+            font-weight: 400;
+            text-align: left;
+        }
+
+        .mensaje i {
+            color: #da7a4a;
+            margin-right: 10px;
+            width: 26px;
+            font-size: 1.05rem;
+        }
+
+        .frase-destacada {
+            background: #fff1e6;
+            border-left: 8px solid #f3b381;
+            padding: 1.2rem 1.5rem;
+            border-radius: 36px 20px 36px 20px;
+            margin: 1.8rem 0;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1.08rem;
+            color: #7b3f1a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+
+        .boton-musica {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fae9dd;
+            border: none;
+            width: 100%;
+            padding: 15px 0;
+            border-radius: 120px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #a45324;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin: 1.8rem 0 0.8rem;
+            box-shadow: 0 6px 0 #d9b48b;
+            font-family: 'Poppins', sans-serif;
+            touch-action: manipulation;
+        }
+
+        .boton-musica:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #d9b48b;
+        }
+
+        .estado-musica {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 8px;
+            color: #b2825a;
+            font-weight: 500;
+            padding: 0 8px;
+        }
+
+        .firma {
+            margin-top: 2.2rem;
+            text-align: right;
+            border-top: 2px dashed #f5cfb1;
+            padding-top: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #b45f2b;
+        }
+
+        .firma i {
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .pie {
+            background: #fff2e9;
+            text-align: center;
+            padding: 0.9rem;
+            font-size: 0.65rem;
+            color: #be8a63;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== RESPONSIVE PARA CELULAR ===== */
+        @media (max-width: 550px) {
+            body {
+                padding: 0.8rem;
+            }
+            .contenido-carta {
+                padding: 1.3rem 1.3rem 1.5rem 1.3rem;
+            }
+            .titulo-impacto {
+                font-size: 1.7rem;
+                margin-bottom: 0.8rem;
+            }
+            .mensaje {
+                font-size: 0.95rem;
+                margin: 1rem 0;
+                line-height: 1.65;
+            }
+            .mensaje i {
+                width: 24px;
+                font-size: 0.95rem;
+                margin-right: 8px;
+            }
+            .frase-destacada {
+                font-size: 0.95rem;
+                padding: 0.9rem 1.2rem;
+                margin: 1.4rem 0;
+            }
+            .boton-musica {
+                padding: 14px 0;
+                font-size: 0.95rem;
+                margin: 1.5rem 0 0.5rem;
+            }
+            .firma {
+                font-size: 0.95rem;
+                margin-top: 1.8rem;
+            }
+            .cinta p {
+                font-size: 0.7rem;
+            }
+            .corazon-flotante {
+                width: 44px;
+                height: 44px;
+                bottom: 16px;
+                right: 16px;
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Ajuste para pantallas muy pequeñas (320px) */
+        @media (max-width: 380px) {
+            .titulo-impacto {
+                font-size: 1.5rem;
+            }
+            .mensaje {
+                font-size: 0.9rem;
+            }
+            .contenido-carta {
+                padding: 1rem;
+            }
+        }
+
+        .corazon-flotante {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f3ba8b;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 20;
+            transition: 0.2s;
+            opacity: 0.85;
+            touch-action: manipulation;
+        }
+        .corazon-flotante:active {
+            transform: scale(0.95);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="petal-container"></div>
+
+<div class="carta">
+    <div class="cinta">
+        <p><i class="fas fa-feather-alt"></i> Para tus ojos claros y tu alma decidida <i class="fas fa-feather-alt"></i></p>
+    </div>
+    <div class="contenido-carta">
+        <div class="titulo-impacto">
+            <span>✨ El día que te conoci ✨</span>
+        </div>
+
+        <!-- Reproductor de música -->
+        <button id="playMusicBtn" class="boton-musica">
+            <i class="fas fa-play-circle"></i> <span id="btnTexto">▶ Reproducir antes de leer </span>
+        </button>
+        <div id="estadoMusica" class="estado-musica">
+            <i class="fas fa-headphones"></i> Canción: "En un solo dia" 
+        </div>
+        
+        <div class="mensaje">
+            <i class="fas fa-sun"></i> El primer día que te vi, algo dentro de mí se detuvo. No exagero cuando digo que me pareciste una chica muy linda, pero fue mucho más que eso: hubo una luz en tu presencia que hizo que todo lo demás se volviera borroso.
+        </div>
+        
+        <div class="mensaje">
+            <i class="fas fa-comments"></i> Luego llegó el momento de hablar contigo, y <strong>cada palabra intercambiada fue de las mejores sensaciones que he tenido</strong>. Tu voz, tu forma de expresarte, esa energía tan genuina… No sabes cómo me atrapó.
+        </div>
+        
+        <div class="mensaje">
+            <i class="fas fa-bullseye"></i> Escucharte tan decidida sobre los planes que tienes, tan clara y apasionada, me cautivó por completo. Admiro esa fuerza que llevas dentro, esa seguridad que brilla incluso sin que te des cuenta.
+        </div>
+        
+        <div class="frase-destacada">
+            <i class="fas fa-eye" style="color:#e67e3a"></i> Y tus lindos ojos claros que menciono tanto… En ellos vi honestidad, calidez y algo que me hizo sentir en paz desde el primer instante.
+        </div>
+        
+        <div class="mensaje">
+            <i class="fas fa-film"></i> Ese día en el cine, reír contigo fue una felicidad que no sentía hace mucho tiempo. No era solo la película, eras tú, tu risa sincera y esa manera tan natural de hacer especial lo simple. Cada sonrisa compartida se quedó grabada en mi memoria.
+        </div>
+    
+        
+        
+        
+        <div class="firma">
+            <i class="fas fa-pen-fancy"></i> Con la certeza de que verte fue un regalo, <br>
+            <strong style="font-size:1.1rem;">Alguien que quiere caminar contigo siempre ✨</strong>
+        </div>
+    </div>
+    <div class="pie">
+        <i class="far fa-copyright"></i> Hecho con &nbsp;<i class="fas fa-heart" style="color:#e67e3a"></i>&nbsp; para ti · Cada palabra es real
+    </div>
+</div>
+
+<div class="corazon-flotante" id="floatingHeart">
+    <i class="fas fa-heart"></i>
+</div>
+
+<script>
+    // === PÉTALOS FLOTANTES (Fondo romántico) ===
+    function createPetals() {
+        const container = document.getElementById('petal-container');
+        if(!container) return;
+        const petalShapes = ['🌸', '🌼', '🌸', '🌺', '🌸', '🌷', '🍂', '🌸', '✨', '🌹', '🌸'];
+        const numPetals = 28;
+        
+        for(let i = 0; i < numPetals; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const randIndex = Math.floor(Math.random() * petalShapes.length);
+            petal.innerHTML = petalShapes[randIndex];
+            const size = 1 + Math.random() * 2;
+            petal.style.fontSize = `${size}rem`;
+            petal.style.left = `${Math.random() * 100}%`;
+            const duration = 10 + Math.random() * 18;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `${Math.random() * 15}s`;
+            petal.style.opacity = 0.2 + Math.random() * 0.3;
+            container.appendChild(petal);
+        }
+    }
+    
+    createPetals();
+    
+    // === MÚSICA: Canción romántica y libre (SoundHelix - suave y emotiva) ===
+    // Si deseas cambiar la canción, solo reemplaza esta URL por tu archivo .mp3
+    const audioUrl = "music/unsolodia.mp3";
+    let audio = null;
+    let isPlaying = false;
+    
+    const playBtn = document.getElementById('playMusicBtn');
+    const btnTextSpan = document.getElementById('btnTexto');
+    const estadoDiv = document.getElementById('estadoMusica');
+    
+    function initAudio() {
+        if (!audio) {
+            audio = new Audio(audioUrl);
+            audio.loop = true;
+            audio.volume = 0.5; // Volumen perfecto para escuchar de fondo
+            audio.addEventListener('play', () => {
+                isPlaying = true;
+                playBtn.innerHTML = '<i class="fas fa-pause-circle"></i> <span id="btnTexto">⏸ Pausar música</span>';
+                const newSpan = document.getElementById('btnTexto');
+                if(newSpan) newSpan.innerText = '⏸ Pausar música';
+                estadoDiv.innerHTML = '<i class="fas fa-music"></i> ♪ Música sonando... déjate llevar por el recuerdo ♪';
+                estadoDiv.style.color = "#c26a35";
+            });
+            audio.addEventListener('pause', () => {
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play-circle"></i> <span id="btnTexto">▶ Reproducir canción especial</span>';
+                const newSpan = document.getElementById('btnTexto');
+                if(newSpan) newSpan.innerText = '▶ Reproducir canción especial';
+                estadoDiv.innerHTML = '<i class="fas fa-headphones"></i> Canción: "Abrázame" – para esos momentos que quedan en el alma (pausada)';
+                estadoDiv.style.color = "#b2825a";
+            });
+            audio.addEventListener('ended', () => {
+                if(audio.loop && isPlaying) {
+                    audio.play().catch(e=>console.log);
+                }
+            });
+        }
+    }
+    
+    // Evento para el botón de música (táctil y mouse)
+    if(playBtn) {
+        playBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            initAudio();
+            if (!audio) return;
+            if (isPlaying) {
+                audio.pause();
+            } else {
+                audio.play().catch(err => {
+                    console.warn("Error al reproducir:", err);
+                    estadoDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Toca de nuevo para iniciar la melodía';
+                    setTimeout(() => {
+                        if(!isPlaying) estadoDiv.innerHTML = '<i class="fas fa-headphones"></i> Canción: "Abrázame" – para esos momentos que quedan en el alma';
+                    }, 2000);
+                });
+            }
+        });
+    }
+    
+    // === CORAZÓN FLOTANTE: efecto de corazones y mensaje especial ===
+    const floatingHeart = document.getElementById('floatingHeart');
+    if(floatingHeart) {
+        floatingHeart.addEventListener('click', (e) => {
+            // Crear una lluvia de corazones
+            for(let i = 0; i < 18; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['❤️', '🧡', '💛', '💖', '✨', '🌸'][Math.floor(Math.random() * 5)];
+                heart.style.position = 'fixed';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.bottom = '30px';
+                heart.style.fontSize = `${1 + Math.random() * 1.8}rem`;
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '999';
+                heart.style.opacity = '0.95';
+                heart.style.transition = 'all 1.2s ease-out';
+                heart.style.filter = 'drop-shadow(0 0 4px #ffa07a)';
+                document.body.appendChild(heart);
+                let moveUp = 0;
+                const interval = setInterval(() => {
+                    moveUp += 3.2;
+                    heart.style.transform = `translateY(-${moveUp}px) rotate(${Math.sin(moveUp/20)*6}deg)`;
+                    heart.style.opacity = 1 - moveUp / 210;
+                    if (moveUp > 210) {
+                        clearInterval(interval);
+                        heart.remove();
+                    }
+                }, 16);
+            }
+            // Mensaje temporal
+            estadoDiv.innerHTML = '<i class="fas fa-heart"></i> ✨ Caminemos juntos más tiempo, eso es lo que más deseo ✨';
+            setTimeout(() => {
+                if (!isPlaying) {
+                    estadoDiv.innerHTML = '<i class="fas fa-headphones"></i> Canción: "Abrázame" – para esos momentos que quedan en el alma';
+                } else {
+                    estadoDiv.innerHTML = '<i class="fas fa-music"></i> ♪ Música sonando... déjate llevar por el recuerdo ♪';
+                }
+            }, 2800);
+        });
+    }
+    
+    // === ANIMACIONES DE ENTRADA SUAVE PARA CADA BLOQUE ===
+    window.addEventListener('load', () => {
+        initAudio();
+        if(audio) audio.load(); // Precarga
+        
+        // Animación escalonada para mensajes y elementos
+        const mensajes = document.querySelectorAll('.mensaje');
+        mensajes.forEach((msg, idx) => {
+            msg.style.opacity = '0';
+            msg.style.transform = 'translateY(8px)';
+            msg.style.transition = `opacity 0.45s ease ${idx * 0.08}s, transform 0.45s ease`;
+            setTimeout(() => {
+                msg.style.opacity = '1';
+                msg.style.transform = 'translateY(0)';
+            }, 150);
+        });
+        
+        const fraseDestac = document.querySelector('.frase-destacada');
+        if(fraseDestac) {
+            fraseDestac.style.opacity = '0';
+            fraseDestac.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                fraseDestac.style.opacity = '1';
+                fraseDestac.style.transform = 'scale(1)';
+                fraseDestac.style.transition = 'all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2)';
+            }, 420);
+        }
+        
+        if(playBtn) {
+            playBtn.style.opacity = '0';
+            playBtn.style.transform = 'translateY(8px)';
+            setTimeout(() => {
+                playBtn.style.opacity = '1';
+                playBtn.style.transform = 'translateY(0)';
+                playBtn.style.transition = 'all 0.45s ease';
+            }, 520);
+        }
+        
+        const titulo = document.querySelector('.titulo-impacto');
+        if(titulo) titulo.style.textShadow = '0 2px 6px rgba(235, 155, 80, 0.2)';
+        
+        // Mensaje en consola solo por detalle romántico
+        console.log("%c✨ Para esa persona de ojos claros que me devolvió la paz al caminar. Cada palabra es real. ✨", "color: #e68a2e; font-size: 1rem; font-weight: bold;");
+    });
+    
+    // Pequeño ajuste para que en móvil no haya problemas con el hover
+    if(window.innerWidth <= 550) {
+        const btnMusica = document.querySelector('.boton-musica');
+        if(btnMusica) {
+            btnMusica.addEventListener('touchstart', function(e) {
+                this.style.transform = 'translateY(2px)';
+                setTimeout(() => { this.style.transform = ''; }, 150);
+            });
+        }
+    }
+</script>
+</body>
+</html>
